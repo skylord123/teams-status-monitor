@@ -284,8 +284,22 @@ function Send-FullStatus {
     }
 
     try {
-        Invoke-RestMethod -Uri $EndpointUrl -Method Post -Body $payload -ContentType "application/json" -Headers $headers
-        Write-Host "Sent update: teams_status='$teams_status', call_status='$call_status', mute_status=$mute_status, pc_locked=$pc_locked, display_on=$display_on"
+		# If EndpointURL is an array:
+		if ($EndpointURL -is [System.Collections.Hashtable]) {
+			$targetUrl = $EndpointURL[$teams_status]
+			if ($targetUrl) {
+				Invoke-RestMethod -Uri $targetUrl -Method Get
+				Write-Host "Triggered Endpoint via Hashtable URL for status: $teams_status"
+			} else {
+				Invoke-RestMethod -Uri $EndpointURL["Unknown"] -Method Get
+				Write-Warning "No URL found in Hashtable for status: $teams_status"
+			}
+		}
+		else {
+			# Single EndpointURL
+			Invoke-RestMethod -Uri $EndpointUrl -Method Post -Body $payload -ContentType "application/json" -Headers $headers
+			Write-Host "Sent update: teams_status='$teams_status', call_status='$call_status', mute_status=$mute_status, pc_locked=$pc_locked, display_on=$display_on"
+		}
     }
     catch {
         Write-Error "Failed to send update: $_"
