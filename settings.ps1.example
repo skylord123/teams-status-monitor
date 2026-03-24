@@ -5,6 +5,19 @@ $DebugMode = $false
 # URL of the endpoint to POST status updates (update with your actual Node-RED URL)
 $EndpointUrl = "https://node-red.example.com/api/teams-status"
 
+# virtualsmarthome.xyz tweak, new code added to handle array to udpate statuses via GET:
+#   Note: response can be: json, smartphone, xml, html
+#         All work, but json is the sweet spot when debugging (not too verbose)
+#         Update REDACTED below with your triggers
+#$EndpointURL = @{
+#	"Available" 	  = "https://www.virtualsmarthome.xyz/url_routine_trigger/activate.php?trigger=REDACTED&response=json"
+#	"Busy"      	  = "https://www.virtualsmarthome.xyz/url_routine_trigger/activate.php?trigger=REDACTED&response=json"
+#	"Do Not Disturb"= "https://www.virtualsmarthome.xyz/url_routine_trigger/activate.php?trigger=REDACTED&response=json"
+#	"Away"      	  = "https://www.virtualsmarthome.xyz/url_routine_trigger/activate.php?trigger=REDACTED&response=json"
+#	"Offline"   	  = "https://www.virtualsmarthome.xyz/url_routine_trigger/activate.php?trigger=REDACTED&response=json"
+#	"Unknown"   	  = "https://www.virtualsmarthome.xyz/url_routine_trigger/activate.php?trigger=REDACTED&response=json"
+#}
+
 # Optional token for the Authorization header (leave empty if not needed)
 $Token = "some-random-string-you-use-for-authentication"
 
