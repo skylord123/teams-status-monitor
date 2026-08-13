@@ -284,11 +284,17 @@ function Send-FullStatus {
     }
 
     try {
-        Invoke-RestMethod -Uri $EndpointUrl -Method Post -Body $payload -ContentType "application/json" -Headers $headers
-        Write-Host "Sent update: teams_status='$teams_status', call_status='$call_status', mute_status=$mute_status, pc_locked=$pc_locked, display_on=$display_on"
+        Invoke-RestMethod -Uri $LocalEndpointUrl -Method Post -Body $payload -ContentType "application/json" -Headers $headers -TimeoutSec $LocalTimeoutSeconds
+        Write-Host "Sent update (local): teams_status='$teams_status', call_status='$call_status', mute_status=$mute_status, pc_locked=$pc_locked, display_on=$display_on"
     }
     catch {
-        Write-Error "Failed to send update: $_"
+        try {
+            Invoke-RestMethod -Uri $CloudEndpointUrl -Method Post -Body $payload -ContentType "application/json" -Headers $headers
+            Write-Host "Sent update (cloud fallback): teams_status='$teams_status', call_status='$call_status', mute_status=$mute_status, pc_locked=$pc_locked, display_on=$display_on"
+        }
+        catch {
+            Write-Error "Failed to send update via local or cloud endpoint: $_"
+        }
     }
 }
 #endregion

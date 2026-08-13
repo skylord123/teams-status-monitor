@@ -3,7 +3,14 @@
 $DebugMode = $false
 
 # URL of the endpoint to POST status updates (update with your actual Node-RED URL)
-$EndpointUrl = "https://node-red.example.com/api/teams-status"
+# Primary endpoint (local network)
+$LocalEndpointUrl = "http://localip:8123/api/webhook/endpoint"
+
+# Secondary endpoint (cloud), but slower and less reliable than local, so only use if local fails
+$CloudEndpointUrl = "https://cloud.host.example.com/endpoint"
+
+# Give up on local after this long, then try cloud (in seconds)
+$LocalTimeoutSeconds = 2
 
 # Optional token for the Authorization header (leave empty if not needed)
 $Token = "some-random-string-you-use-for-authentication"
